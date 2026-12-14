@@ -327,3 +327,49 @@ Then("não devo ver a pergunta se concluí a doação", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /Quero doar|Dez anos/ }).first()).toBeVisible();
   await expect(page.getByRole("dialog", { name: "Você concluiu sua doação?" })).toHaveCount(0);
 });
+
+// ---------- gclid (Google Ads) ----------
+
+function rastreioEnviado(corpo: Record<string, unknown> | undefined) {
+  return corpo?.rastreio as Record<string, unknown> | undefined;
+}
+
+Then("o gclid enviado ao backend deve ser {string}", async ({ page }, gclid: string) => {
+  const body = (page as unknown as { _ultimaRequisicaoDoacao?: Record<string, unknown> })._ultimaRequisicaoDoacao;
+  expect(rastreioEnviado(body)?.gclid).toBe(gclid);
+});
+
+Then("nenhum gclid deve ter sido enviado ao backend", async ({ page }) => {
+  const body = (page as unknown as { _ultimaRequisicaoDoacao?: Record<string, unknown> })._ultimaRequisicaoDoacao;
+  expect(body).toBeDefined();
+  // nem a chave vai no corpo
+  expect(rastreioEnviado(body) ?? {}).not.toHaveProperty("gclid");
+});
+
+Then("o Pix deve ter sido pedido com o gclid {string}", async ({ page }, gclid: string) => {
+  expect(rastreioEnviado(pedidosPix.get(page))?.gclid).toBe(gclid);
+});
+
+When("volto para a doação pelo logo", async ({ page }) => {
+  await page.getByRole("link", { name: /voltar para a página de doação/ }).click();
+});
+
+// navigator.share falso: guarda o link em vez de abrir o menu do sistema
+Given("que o navegador permite compartilhar", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "share", {
+      configurable: true,
+      value: (dados: { url?: string }) => {
+        (window as unknown as { __linkCompartilhado?: string }).__linkCompartilhado = dados.url;
+        return Promise.resolve();
+      },
+    });
+  });
+});
+
+Then("o link compartilhado deve ser o de {string} sem parâmetros", async ({ page }, caminho: string) => {
+  const esperado = new URL(caminho, page.url()).href;
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { __linkCompartilhado?: string }).__linkCompartilhado))
+    .toBe(esperado);
+});

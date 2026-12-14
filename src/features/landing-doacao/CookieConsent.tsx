@@ -40,7 +40,7 @@ export function CookieConsent() {
         <section className="cookies" aria-label="Aviso de cookies">
           <p>
             Usamos cookies para&nbsp;entender como você chega até&nbsp;aqui e&nbsp;medir nossas campanhas (Google
-            Analytics e&nbsp;Meta&nbsp;Pixel). Cookies necessários ao&nbsp;funcionamento do&nbsp;site continuam ativos
+            Analytics, Meta&nbsp;Pixel e&nbsp;Google&nbsp;Ads). Cookies necessários ao&nbsp;funcionamento do&nbsp;site continuam ativos
             de&nbsp;qualquer forma. <Link to="/politica-de-privacidade">Ver política de&nbsp;privacidade</Link>
           </p>
           <div className="cookies__acoes">
@@ -94,7 +94,7 @@ export function CookieConsent() {
           </div>
           <div className="preferencia">
             <div>
-              <strong>Marketing (Meta Pixel)</strong>
+              <strong>Marketing (Meta Pixel e&nbsp;Google Ads)</strong>
               <small>Medir e&nbsp;otimizar os&nbsp;anúncios.</small>
             </div>
             <label className="chave">
