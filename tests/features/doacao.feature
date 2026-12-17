@@ -170,3 +170,15 @@ Funcionalidade: Página de doação avulsa (frontend)
     E que comecei uma doação e voltei do Mercado Pago
     Quando eu acesso "/doar"
     Então não devo ver a pergunta se concluí a doação
+
+  Cenário: Compartilhar envia só o endereço limpo de /doar, sem o gclid nem as UTMs
+    Dado que o navegador permite compartilhar
+    Quando eu acesso "/doar?gclid=Cj0KCQteste_gclid-123&utm_source=instagram"
+    E eu clico em "Compartilhar"
+    Então o link compartilhado deve ser o de "/doar" sem parâmetros
+
+  Cenário: Compartilhar na tela de agradecimento indica a página de doação
+    Dado que o navegador permite compartilhar
+    Quando eu acesso "/doar/pagamento-aprovado?payment_id=999060&status=approved"
+    E eu clico em "Compartilhar"
+    Então o link compartilhado deve ser o de "/doar" sem parâmetros

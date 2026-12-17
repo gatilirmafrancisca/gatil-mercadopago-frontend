@@ -56,3 +56,53 @@ Funcionalidade: Google Tag Manager no site inteiro (Consent Mode básico)
     E o dataLayer deve ter 1 evento "doacao_concluida" com event_id "rastreio-teste"
     E o dataLayer não deve ter nenhum evento "purchase"
     E o Meta Pixel não deve ser carregado direto pelo site
+
+  # gclid: clique no anúncio do Google Ads. Vai com a doação só com o aceite de marketing.
+  Cenário: Doação no cartão com aceite de marketing leva o gclid do anúncio
+    Dado que já aceitei os cookies
+    E que "/api/doacao/criar-pagamento" devolve um link de pagamento válido
+    Quando eu acesso "/doar?gclid=Cj0KCQteste_gclid-123"
+    E eu seleciono o valor pré-definido de R$ 50
+    E eu clico em "Doar agora"
+    Então devo ser redirecionado para o link de pagamento do Mercado Pago
+    E o gclid enviado ao backend deve ser "Cj0KCQteste_gclid-123"
+
+  Cenário: Doação com Pix na tela e aceite de marketing leva o gclid do anúncio
+    Dado que já aceitei os cookies
+    E que o Pix dentro do site está ligado
+    E que "/api/doacao/criar-pix" devolve um Pix válido
+    E que o status do Pix fica "PENDENTE"
+    Quando eu acesso "/doar?gclid=Cj0KCQteste_gclid-123"
+    E eu seleciono o valor pré-definido de R$ 50
+    E informo o e-mail "ana@email.com" e gero o Pix
+    Então devo ver o QR code e o código copia e cola do Pix
+    E o Pix deve ter sido pedido com o gclid "Cj0KCQteste_gclid-123"
+
+  Cenário: Sem aceite de marketing, o gclid não vai para o backend
+    Dado que "/api/doacao/criar-pagamento" devolve um link de pagamento válido
+    Quando eu acesso "/doar?gclid=Cj0KCQteste_gclid-123"
+    E eu seleciono o valor pré-definido de R$ 50
+    E eu clico em "Doar agora"
+    Então devo ser redirecionado para o link de pagamento do Mercado Pago
+    E nenhum gclid deve ter sido enviado ao backend
+
+  Cenário: O gclid do anúncio continua valendo depois de abrir a política de privacidade
+    Dado que já aceitei os cookies
+    E que "/api/doacao/criar-pagamento" devolve um link de pagamento válido
+    Quando eu acesso "/doar?gclid=Cj0KCQteste_gclid-123"
+    E rolo até o rodapé e clico em "Política de Privacidade"
+    E volto para a doação pelo logo
+    Então devo ser redirecionado para "/doar"
+    Quando eu seleciono o valor pré-definido de R$ 50
+    E eu clico em "Doar agora"
+    Então devo ser redirecionado para o link de pagamento do Mercado Pago
+    E o gclid enviado ao backend deve ser "Cj0KCQteste_gclid-123"
+
+  Cenário: gclid malformado na URL é descartado
+    Dado que já aceitei os cookies
+    E que "/api/doacao/criar-pagamento" devolve um link de pagamento válido
+    Quando eu acesso "/doar?gclid=curto%3Cscript%3E"
+    E eu seleciono o valor pré-definido de R$ 50
+    E eu clico em "Doar agora"
+    Então devo ser redirecionado para o link de pagamento do Mercado Pago
+    E nenhum gclid deve ter sido enviado ao backend

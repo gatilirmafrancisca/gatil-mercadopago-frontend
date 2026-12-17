@@ -18,7 +18,7 @@ export function PoliticaPrivacidadePage() {
       <main className="documento">
         <div className="container">
           <h1>Política de&nbsp;Privacidade</h1>
-          <p className="documento__data">Última atualização: 7&nbsp;de&nbsp;novembro de&nbsp;2026</p>
+          <p className="documento__data">Última atualização: 5&nbsp;de&nbsp;dezembro de&nbsp;2026</p>
 
           <h2>1. Sobre&nbsp;o&nbsp;Gatil</h2>
           <p>
@@ -49,7 +49,13 @@ export function PoliticaPrivacidadePage() {
             </li>
             <li>
               <strong>Ao&nbsp;navegar no&nbsp;site:</strong> páginas visitadas, tempo de&nbsp;permanência, dispositivo
-              e&nbsp;origem do&nbsp;acesso, coletados via&nbsp;Google Analytics e&nbsp;Meta&nbsp;Pixel.
+              e&nbsp;origem do&nbsp;acesso, coletados via&nbsp;Google Analytics, Meta&nbsp;Pixel e&nbsp;Google&nbsp;Ads.
+            </li>
+            <li>
+              <strong>Ao&nbsp;chegar por&nbsp;um&nbsp;anúncio do&nbsp;Google:</strong> o&nbsp;endereço da&nbsp;página traz
+              o&nbsp;gclid, um&nbsp;identificador do&nbsp;clique no&nbsp;anúncio do&nbsp;Google. Ele&nbsp;só
+              é&nbsp;enviado junto com&nbsp;a&nbsp;doação se&nbsp;você aceitou os&nbsp;cookies de&nbsp;marketing,
+              e&nbsp;serve apenas para&nbsp;medir quais campanhas trazem doações.
             </li>
             <li>
               <strong>Ao&nbsp;entrar em&nbsp;contato:</strong> se&nbsp;você nos&nbsp;escreve pelo&nbsp;Instagram
@@ -76,6 +82,12 @@ export function PoliticaPrivacidadePage() {
               <strong>Google (Tag Manager e&nbsp;Analytics)</strong>&nbsp;- métricas de&nbsp;navegação no&nbsp;site;
               o&nbsp;Tag&nbsp;Manager só&nbsp;organiza o&nbsp;carregamento dessas ferramentas.
             </li>
+            <li>
+              <strong>Google Ads</strong>&nbsp;- para&nbsp;medir a&nbsp;eficácia dos&nbsp;anúncios do&nbsp;Gatil
+              no&nbsp;Google. Se&nbsp;você chegou por&nbsp;um&nbsp;anúncio e&nbsp;aceitou os&nbsp;cookies de&nbsp;marketing,
+              enviamos ao&nbsp;Google, depois da&nbsp;doação aprovada, só&nbsp;o&nbsp;identificador do&nbsp;clique,
+              o&nbsp;valor e&nbsp;a&nbsp;data. Nome, e-mail e&nbsp;outros dados pessoais não&nbsp;vão.
+            </li>
           </ul>
           <p>
             Não&nbsp;vendemos, alugamos ou&nbsp;compartilhamos seus&nbsp;dados para&nbsp;fins de&nbsp;marketing
@@ -84,7 +96,7 @@ export function PoliticaPrivacidadePage() {
 
           <h2>4. Cookies</h2>
           <p>
-            Este&nbsp;site usa cookies não&nbsp;essenciais (Meta&nbsp;Pixel e&nbsp;Google&nbsp;Analytics, carregados
+            Este&nbsp;site usa cookies não&nbsp;essenciais (Meta&nbsp;Pixel, Google&nbsp;Analytics e&nbsp;Google&nbsp;Ads, carregados
             pelo&nbsp;Google&nbsp;Tag&nbsp;Manager) para&nbsp;medir campanhas e&nbsp;navegação, em&nbsp;todas
             as&nbsp;páginas, inclusive na&nbsp;Ação de&nbsp;Natal. Eles&nbsp;só&nbsp;são&nbsp;ativados depois do&nbsp;seu&nbsp;consentimento,
             através do&nbsp;banner de&nbsp;cookies exibido ao&nbsp;entrar no&nbsp;site. Você pode mudar sua&nbsp;escolha
