@@ -2,11 +2,14 @@
 // for aprovado no Mercado Pago (onde o Pixel não roda). Cada identificador só
 // é coletado se a pessoa autorizou aquela ferramenta no aviso de cookies.
 import { lerConsentimento } from "@/lib/analytics/consentimento";
+import { lerGclid } from "@/lib/analytics/gclid";
 
 export interface RastreioDoacao {
   consentimento: { marketing: boolean; stats: boolean };
   fbp?: string;
   fbc?: string;
+  /** Clique no anúncio do Google Ads. Só vai com o aceite de marketing. */
+  gclid?: string;
   gaClientId?: string;
   gaSessionId?: string;
 }
@@ -55,6 +58,11 @@ function sessionIdDoCookie(): string | undefined {
   return id || undefined;
 }
 
+/** Sem gclid, a chave nem aparece no corpo enviado. */
+function comGclid(gclid: string | undefined): { gclid?: string } {
+  return gclid ? { gclid } : {};
+}
+
 export async function coletarRastreio(): Promise<RastreioDoacao> {
   const consentimento = lerConsentimento();
   const marketing = Boolean(consentimento?.marketing);
@@ -69,7 +77,7 @@ export async function coletarRastreio(): Promise<RastreioDoacao> {
 
   return {
     consentimento: { marketing, stats },
-    ...(marketing ? { fbp: lerCookie("_fbp"), fbc: lerFbc() } : {}),
+    ...(marketing ? { fbp: lerCookie("_fbp"), fbc: lerFbc(), ...comGclid(lerGclid()) } : {}),
     ...(gaClientId ? { gaClientId } : {}),
     ...(gaSessionId ? { gaSessionId } : {}),
   };
